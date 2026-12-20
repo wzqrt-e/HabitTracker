@@ -9,7 +9,7 @@
 |---|---|
 | Название проекта | `habit-tracker-cli` — Трекер привычек |
 | Предметная область | Трекер привычек |
-| Автор | Буканев Владислав |
+| Автор | Буканев Владислав Дмитриевич |
 | Группа | ИТ-4 |
 | Репозиторий | Не опубликован на момент подготовки отчёта |
 | Версия | 1.0.0 |
@@ -72,6 +72,7 @@ habit-tracker-cli/
 ├── data/
 │   └── habits.json
 ├── examples/
+│   ├── demo_usage.sh
 │   └── profile_project.py
 ├── src/habit_tracker/
 │   ├── __init__.py
@@ -154,13 +155,19 @@ habit-tracker-cli/
 
 Фактическое покрытие модулей пакета `habit_tracker` составило 95%: 262 оператора, 13 непокрытых операторов.
 
-### 4.3. Команды проверки
+### 4.3. Команды и фактический результат
 
 ```bash
 python -m pytest tests/ -v
-coverage run --source=habit_tracker -m pytest tests/
-coverage report
+============================== 17 passed in 0.09s ==============================
+
+python -m coverage run --source=habit_tracker -m pytest tests/
+17 passed in 0.09s
+python -m coverage report
+TOTAL                                        262     13    95%
 ```
+
+Покрытие рассчитывается для пакета `habit_tracker`; в него входят модули анализатора, фабрик, декораторов, конвейера и логирования.
 
 ## 5. Результаты профилирования
 
@@ -178,26 +185,26 @@ python examples/profile_project.py
 
 | Функция | 1000 вызовов, сек | Один вызов, мс |
 |---|---:|---:|
-| `category_filter` | 0.009715 | 0.009715 |
-| `streak_filter` | 0.018905 | 0.018905 |
+| `category_filter` | 0.010442 | 0.010442 |
+| `streak_filter` | 0.019173 | 0.019173 |
 
 Среднее время запуска режимов по 100 измерениям:
 
 | Режим | Среднее время, сек |
 |---|---:|
-| `process` | 0.000062 |
+| `process` | 0.000066 |
 | `analyze` | 0.000049 |
 | `stats` | 0.000053 |
 
-Топ-5 функций `cProfile` для 1000 запусков конвейера:
+При профилировании 1000 запусков конвейера зафиксировано 1 045 002 вызова функций (из них 909 002 примитивных) за 0.266 с. Топ-5 функций по накопленному времени:
 
 | Функция | Вызовов | Накопленное время, сек |
 |---|---:|---:|
-| `profile_batch` | 1 | 0.254 |
-| `mode_process` | 1000 | 0.254 |
-| `log_calls.wrapper` | 2000/1000 | 0.253 |
-| `measure_time.wrapper` | 1000 | 0.252 |
-| `HabitPipeline.process` | 1000 | 0.250 |
+| `profile_batch` | 1 | 0.266 |
+| `mode_process` | 1000 | 0.266 |
+| `log_calls.wrapper` | 2000/1000 | 0.265 |
+| `measure_time.wrapper` | 1000 | 0.264 |
+| `HabitPipeline.process` | 1000 | 0.262 |
 
 Замеры зависят от компьютера и окружения; они характеризуют только демонстрационный набор данных.
 
@@ -220,6 +227,7 @@ python main.py -i data/habits.json -o data/output.json --mode process --min-stre
 python main.py -i data/habits.json -o data/analyze.json --mode analyze --category здоровье
 python main.py -i data/habits.json -o data/stats.json --mode stats
 python main.py -i data/habits.json -o data/output.json --mode process --min-per-week 4 -v
+bash examples/demo_usage.sh
 ```
 
 ## Приложение Б. Журнал

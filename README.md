@@ -2,7 +2,7 @@
 
 Консольная утилита на Python для учёта привычек, расчёта последовательных серий выполнения и недельной статистики.
 
-**Автор:** Буканев Владислав  
+**Автор:** Буканев Владислав Дмитриевич  
 **Группа:** ИТ-4  
 **Версия:** 1.0.0  
 **Предметная область:** трекер привычек  
@@ -32,6 +32,7 @@ habit-tracker-cli/
 ├── data/
 │   └── habits.json
 ├── examples/
+│   ├── demo_usage.sh
 │   └── profile_project.py
 ├── src/
 │   └── habit_tracker/
@@ -93,6 +94,12 @@ python main.py -i data/habits.json -o data/output.json --mode process --min-per-
 python main.py --help
 ```
 
+Для запуска набора примеров в Bash:
+
+```bash
+bash examples/demo_usage.sh
+```
+
 Режим `process` применяет фильтры, рассчитывает показатели и сохраняет список привычек. Режим `analyze` сохраняет показатели выбранных привычек. Режим `stats` сохраняет сводную статистику.
 
 Текущая серия считается до сегодняшнего дня; если привычка ещё не выполнена сегодня, допускается выполнение накануне. Недельный процент рассчитывается по последним семи календарным дням и ограничивается значением 100%.
@@ -102,8 +109,8 @@ python main.py --help
 ```bash
 python -m pip install -r requirements.txt
 python -m pytest tests/ -v
-coverage run --source=habit_tracker -m pytest tests/
-coverage report
+python -m coverage run --source=habit_tracker -m pytest tests/
+python -m coverage report
 ```
 
 ## Профилирование

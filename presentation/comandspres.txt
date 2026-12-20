@@ -1,0 +1,49 @@
+
+СЛАЙД 4. ДЕМОНСТРАЦИЯ РЕЖИМА process
+
+python main.py -i data/habits.json -o data/process.json --mode process --min-streak 3
+
+СЛАЙД 5. ДЕМОНСТРАЦИЯ РЕЖИМОВ analyze И stats, СРАВНЕНИЕ --verbose
+
+1) analyze без --verbose:
+python main.py -i data/habits.json -o data/analyze.json --mode analyze --category здоровье
+
+2) analyze с --verbose:
+python main.py -i data/habits.json -o data/analyze.json --mode analyze --category здоровье --verbose
+
+3) stats без --verbose:
+python main.py -i data/habits.json -o data/stats.json --mode stats
+
+4) stats с --verbose:
+python main.py -i data/habits.json -o data/stats.json --mode stats --verbose
+
+СЛАЙД 6. ЛОГИРОВАНИЕ
+
+Запуск с подробным выводом:
+python main.py -i data/habits.json -o data/process.json --mode process --min-streak 3 --verbose
+
+Просмотр последних строк файла журнала в PowerShell:
+Get-Content -Path data/app.log -Tail 20 -Encoding utf8
+
+
+СЛАЙД 7. ЮНИТ-ТЕСТЫ И ПОКРЫТИЕ КОДА
+
+Запуск тестов:
+python -m pytest tests/ -v
+
+Запуск измерения покрытия:
+python -m coverage run --source=habit_tracker -m pytest tests/
+
+Просмотр отчёта о покрытии:
+python -m coverage report
+
+
+СЛАЙД 8. ПРОФИЛИРОВАНИЕ
+
+Запуск скрипта профилирования cProfile и timeit:
+python examples/profile_project.py
+
+
+ДОПОЛНИТЕЛЬНО. СПРАВКА CLI
+
+python main.py --help

@@ -1,0 +1,271 @@
+
+=====================================================================
+1. ПОДГОТОВКА ПРОЕКТА
+======================================================================
+
+Перейти в папку проекта (путь при необходимости замените своим):
+cd ~/habit-tracker-cli
+
+Проверить текущую папку и файлы:
+pwd
+ls -la
+
+Проверить версию Python:
+python3 --version
+
+Создать виртуальное окружение (один раз):
+python3 -m venv .venv
+
+Активировать виртуальное окружение:
+source .venv/bin/activate
+
+После активации приглашение терминала обычно начинается с (.venv).
+Проверить, какой Python используется:
+which python
+python --version
+
+Установить зависимости проекта:
+python -m pip install -r requirements.txt
+
+Если при создании виртуального окружения Linux сообщает, что модуль venv отсутствует (Debian/Ubuntu):
+sudo apt update
+sudo apt install python3-venv
+
+После завершения работы выйти из виртуального окружения:
+deactivate
+
+======================================================================
+2. СПРАВКА И ПРОВЕРКА CLI
+======================================================================
+
+Показать все аргументы программы:
+python main.py --help
+
+Обязательные аргументы:
+--input / -i     путь к входному JSON-файлу
+--output / -o    путь к выходному JSON-файлу
+--mode / -m      режим: process, analyze или stats
+
+Дополнительные аргументы:
+--min-streak     минимальная текущая серия в днях
+--min-per-week   минимальное количество выполнений за последние 7 дней (0–7)
+--category       фильтр по категории привычки
+--verbose / -v   подробный вывод сообщений DEBUG
+
+======================================================================
+3. СЛАЙД 4 — РЕЖИМ PROCESS
+======================================================================
+
+Запуск обработки привычек с минимальной серией от 3 дней:
+python main.py -i data/habits.json -o data/output.json --mode process --min-streak 3
+
+Посмотреть сохранённый результат в терминале:
+cat data/output.json
+
+Показать JSON с форматированием:
+python -m json.tool data/output.json
+
+======================================================================
+4. СЛАЙД 5 — ANALYZE, STATS И СРАВНЕНИЕ --VERBOSE
+======================================================================
+
+ANALYZE БЕЗ --verbose:
+python main.py -i data/habits.json -o data/analyze.json --mode analyze --category "здоровье"
+
+ANALYZE С --verbose:
+python main.py -i data/habits.json -o data/analyze-verbose.json --mode analyze --category "здоровье" --verbose
+
+STATS БЕЗ --verbose:
+python main.py -i data/habits.json -o data/stats.json --mode stats
+
+STATS С --verbose:
+python main.py -i data/habits.json -o data/stats-verbose.json --mode stats --verbose
+
+Короткая форма флага --verbose:
+python main.py -i data/habits.json -o data/stats-verbose.json --mode stats -v
+
+Посмотреть результаты режимов:
+cat data/analyze.json
+cat data/stats.json
+
+======================================================================
+5. СЛАЙД 6 — ЛОГИРОВАНИЕ
+======================================================================
+
+Запустить программу с подробным логированием:
+python main.py -i data/habits.json -o data/output.json --mode process --min-streak 3 --verbose
+
+Показать последние 20 строк журнала:
+tail -n 20 data/app.log
+
+Наблюдать за журналом в реальном времени:
+tail -f data/app.log
+
+Остановить просмотр в реальном времени:
+Ctrl + C
+
+Показать журнал целиком:
+cat data/app.log
+
+======================================================================
+6. СЛАЙД 7 — ЮНИТ-ТЕСТЫ И ПОКРЫТИЕ КОДА
+======================================================================
+
+Запустить все тесты с подробным выводом:
+python -m pytest tests/ -v
+
+Запустить тесты и одновременно измерить покрытие пакета:
+python -m coverage run --source=habit_tracker -m pytest tests/
+
+Показать таблицу покрытия:
+python -m coverage report
+
+Показать покрытие вместе со строками, которые не были выполнены:
+python -m coverage report -m
+
+Сбросить предыдущие результаты покрытия перед новым измерением:
+python -m coverage erase
+
+Полный повтор проверки с нуля:
+python -m coverage erase
+python -m coverage run --source=habit_tracker -m pytest tests/
+python -m coverage report -m
+
+В проекте 17 тестов. Требование задания: не менее 12 тестов и покрытие не менее 70%.
+
+======================================================================
+7. СЛАЙД 8 — ПРОФИЛИРОВАНИЕ cProfile И timeit
+======================================================================
+
+Запустить скрипт профилирования:
+python examples/profile_project.py
+
+Запустить cProfile отдельно для одного запуска режима process:
+python -m cProfile -s cumulative main.py -i data/habits.json -o data/profile-output.json --mode process --min-streak 3
+
+======================================================================
+8. ПРОВЕРКА ДАННЫХ JSON И КОДИРОВКИ
+======================================================================
+
+Посмотреть исходные демонстрационные данные:
+cat data/habits.json
+
+Проверить корректность JSON и вывести его с форматированием:
+python -m json.tool data/habits.json
+
+Посмотреть результат обработки:
+python -m json.tool data/output.json
+
+Посмотреть результат анализа:
+python -m json.tool data/analyze.json
+
+Посмотреть статистику:
+python -m json.tool data/stats.json
+
+JSON-файлы проекта читаются и записываются в кодировке UTF-8.
+
+======================================================================
+9. ДОПОЛНИТЕЛЬНЫЕ ПРОВЕРКИ
+======================================================================
+
+Проверить синтаксис исходников, точки входа и тестов:
+python -m compileall -q src main.py tests
+
+Показать структуру проекта (без виртуального окружения и .git):
+find . -maxdepth 4 -type f -not -path './.git/*' -not -path './.venv/*' | sort
+
+Проверить, что в src нет вызовов print():
+grep -R -n 'print(' src/
+
+Если grep ничего не вывел, совпадений не найдено. Код возврата grep 1 в таком случае означает отсутствие совпадений, а не ошибку проекта.
+
+Проверить стиль окончания строк/пробелы в изменённых Git-файлах:
+git diff --check
+
+Проверить код завершения программы для успешной команды:
+python main.py -i data/habits.json -o data/output.json --mode stats
+echo $?
+
+При успешном выполнении ожидается код 0.
+
+Показать справку и доступные режимы:
+python main.py --help
+
+======================================================================
+10. ЗАПУСК ВСЕХ ДЕМО-КОМАНД ОДНИМ СКРИПТОМ
+======================================================================
+
+Запустить демонстрационный Bash-скрипт:
+bash examples/demo_usage.sh
+
+Скрипт последовательно запускает process, analyze, stats и process с флагом --verbose.
+
+======================================================================
+11. GIT И ПУБЛИКАЦИЯ НА GITHUB
+======================================================================
+
+Проверить состояние локального репозитория:
+git status
+
+Посмотреть локальные и удалённые ветки:
+git branch --all
+
+Посмотреть историю коммитов и веток:
+git log --graph --oneline --all
+
+Проверить адрес удалённого репозитория:
+git remote -v
+
+Если remote origin ещё не настроен, добавить адрес своего GitHub-репозитория (замените USERNAME):
+git remote add origin https://github.com/USERNAME/habit-tracker-cli.git
+
+Опубликовать основную ветку main:
+git push -u origin main
+
+Опубликовать все локальные ветки, включая feature-ветки:
+git push origin --all
+
+Если после правок нужно создать новый коммит:
+git status
+git add .
+git commit -m "docs: update project materials"
+git push origin main
+
+Перед git add . проверьте git status. Не добавляйте в репозиторий .venv, __pycache__, файлы логов и результаты запуска.
+
+======================================================================
+12. КОРОТКАЯ ПОСЛЕДОВАТЕЛЬНОСТЬ ДЛЯ ДЕМОНСТРАЦИИ НА ЗАЩИТЕ
+======================================================================
+
+1) Справка CLI:
+python main.py --help
+
+2) Слайд 4 — process:
+python main.py -i data/habits.json -o data/output.json --mode process --min-streak 3
+cat data/output.json
+
+3) Слайд 5 — analyze без verbose и с verbose:
+python main.py -i data/habits.json -o data/analyze.json --mode analyze --category "здоровье"
+python main.py -i data/habits.json -o data/analyze-verbose.json --mode analyze --category "здоровье" --verbose
+
+4) Слайд 5 — stats без verbose и с verbose:
+python main.py -i data/habits.json -o data/stats.json --mode stats
+python main.py -i data/habits.json -o data/stats-verbose.json --mode stats --verbose
+
+5) Слайд 6 — просмотр журнала:
+tail -n 20 data/app.log
+
+6) Слайд 7 — тесты:
+python -m pytest tests/ -v
+
+7) Слайд 7 — покрытие:
+python -m coverage erase
+python -m coverage run --source=habit_tracker -m pytest tests/
+python -m coverage report -m
+
+8) Слайд 8 — профилирование:
+python examples/profile_project.py
+
+
+
+

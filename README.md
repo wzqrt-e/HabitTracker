@@ -138,4 +138,4 @@ python examples/profile_project.py
 | `main.py` | CLI на `argparse` | ЛР 10 |
 | `tests/` | автоматические тесты | ЛР 12 |
 
-**GitHub:** репозиторий не опубликован на момент подготовки проекта.
+**GitHub:** https://github.com/wzqrt-e/HabitTracker.

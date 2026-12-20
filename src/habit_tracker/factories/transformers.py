@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import date, timedelta
 from typing import Any, Callable, Iterable
 
-from habit_tracker.analyzers.tracker import current_streak
+from habit_tracker.analyzers.analyzer import current_streak
 
 Habit = dict[str, Any]
 HabitFilter = Callable[[Iterable[Habit]], list[Habit]]

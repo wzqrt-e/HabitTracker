@@ -30,7 +30,9 @@ habit-tracker-cli/
 ├── .gitignore
 ├── main.py
 ├── data/
-│   └── habits.json
+│   ├── habits.json
+│   ├── output.json  # создаётся при обработке, исключён из Git
+│   └── app.log      # журнал, исключён из Git
 ├── examples/
 │   ├── demo_usage.sh
 │   └── profile_project.py
@@ -40,18 +42,21 @@ habit-tracker-cli/
 │       ├── logger.py
 │       ├── factories/
 │       │   ├── __init__.py
-│       │   └── filters.py
+│       │   └── transformers.py
 │       ├── decorators/
 │       │   ├── __init__.py
 │       │   └── tools.py
 │       ├── analyzers/
 │       │   ├── __init__.py
-│       │   └── tracker.py
+│       │   └── analyzer.py
 │       └── pipeline/
 │           ├── __init__.py
 │           └── processor.py
 └── tests/
-    └── test_habit_tracker.py
+    ├── __init__.py
+    ├── test_factories.py
+    ├── test_analyzers.py
+    └── test_pipeline.py
 ```
 
 ## Формат входных данных

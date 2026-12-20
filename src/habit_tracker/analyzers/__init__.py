@@ -1,6 +1,6 @@
 """Анализатор привычек."""
 
-from .tracker import (
+from .analyzer import (
     HabitTracker,
     HabitTrackerError,
     completion_rate,

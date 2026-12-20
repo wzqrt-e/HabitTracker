@@ -1,6 +1,6 @@
 """Фабрики фильтров и конвейера."""
 
-from .filters import (
+from .transformers import (
     HabitFilter,
     create_category_filter,
     create_frequency_filter,

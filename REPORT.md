@@ -70,7 +70,9 @@ habit-tracker-cli/
 ├── .gitignore
 ├── main.py
 ├── data/
-│   └── habits.json
+│   ├── habits.json
+│   ├── output.json  # создаётся при обработке, исключён из Git
+│   └── app.log      # журнал, исключён из Git
 ├── examples/
 │   ├── demo_usage.sh
 │   └── profile_project.py
@@ -79,27 +81,30 @@ habit-tracker-cli/
 │   ├── logger.py
 │   ├── factories/
 │   │   ├── __init__.py
-│   │   └── filters.py
+│   │   └── transformers.py
 │   ├── decorators/
 │   │   ├── __init__.py
 │   │   └── tools.py
 │   ├── analyzers/
 │   │   ├── __init__.py
-│   │   └── tracker.py
+│   │   └── analyzer.py
 │   └── pipeline/
 │       ├── __init__.py
 │       └── processor.py
 └── tests/
-    └── test_habit_tracker.py
+    ├── __init__.py
+    ├── test_factories.py
+    ├── test_analyzers.py
+    └── test_pipeline.py
 ```
 
 ### 3.2. Назначение модулей
 
 | Модуль | Назначение | Связь с ЛР |
 |---|---|:---:|
-| `factories/filters.py` | фабрики фильтров по серии, частоте и категории; фабрика конвейера | ЛР 8 |
+| `factories/transformers.py` | фабрики фильтров по серии, частоте и категории; фабрика конвейера | ЛР 8 |
 | `decorators/tools.py` | `log_calls`, `count_calls`, `measure_time` | ЛР 8 |
-| `analyzers/tracker.py` | класс `HabitTracker`, валидация, метрики, статистика | ЛР 7, 9 |
+| `analyzers/analyzer.py` | класс `HabitTracker`, валидация, метрики, статистика | ЛР 7, 9 |
 | `pipeline/processor.py` | класс `HabitPipeline` с методом `process()` | ЛР 8 |
 | `logger.py` | настройка журналирования в консоль и файл | ЛР 11 |
 | `main.py` | обработка CLI-аргументов и запуск режимов | ЛР 10 |
@@ -159,10 +164,10 @@ habit-tracker-cli/
 
 ```bash
 python -m pytest tests/ -v
-============================== 17 passed in 0.09s ==============================
+============================== 17 passed in 0.05s ==============================
 
 python -m coverage run --source=habit_tracker -m pytest tests/
-17 passed in 0.09s
+17 passed in 0.05s
 python -m coverage report
 TOTAL                                        262     13    95%
 ```
@@ -185,26 +190,26 @@ python examples/profile_project.py
 
 | Функция | 1000 вызовов, сек | Один вызов, мс |
 |---|---:|---:|
-| `category_filter` | 0.010442 | 0.010442 |
-| `streak_filter` | 0.019173 | 0.019173 |
+| `category_filter` | 0.010006 | 0.010006 |
+| `streak_filter` | 0.020024 | 0.020024 |
 
 Среднее время запуска режимов по 100 измерениям:
 
 | Режим | Среднее время, сек |
 |---|---:|
-| `process` | 0.000066 |
-| `analyze` | 0.000049 |
-| `stats` | 0.000053 |
+| `process` | 0.000072 |
+| `analyze` | 0.000053 |
+| `stats` | 0.000058 |
 
-При профилировании 1000 запусков конвейера зафиксировано 1 045 002 вызова функций (из них 909 002 примитивных) за 0.266 с. Топ-5 функций по накопленному времени:
+При профилировании 1000 запусков конвейера зафиксировано 1 045 002 вызова функций (из них 909 002 примитивных) за 0.260 с. Топ-5 функций по накопленному времени:
 
 | Функция | Вызовов | Накопленное время, сек |
 |---|---:|---:|
-| `profile_batch` | 1 | 0.266 |
-| `mode_process` | 1000 | 0.266 |
-| `log_calls.wrapper` | 2000/1000 | 0.265 |
-| `measure_time.wrapper` | 1000 | 0.264 |
-| `HabitPipeline.process` | 1000 | 0.262 |
+| `profile_batch` | 1 | 0.260 |
+| `mode_process` | 1000 | 0.260 |
+| `log_calls.wrapper` | 2000/1000 | 0.259 |
+| `measure_time.wrapper` | 1000 | 0.258 |
+| `HabitPipeline.process` | 1000 | 0.256 |
 
 Замеры зависят от компьютера и окружения; они характеризуют только демонстрационный набор данных.
 
